@@ -1,6 +1,7 @@
 package com.learn.project.md3_ss3.controllers;
 
 import com.learn.project.md3_ss3.models.Entities.Instructors;
+import com.learn.project.md3_ss3.models.dto.InstructorDetail;
 import com.learn.project.md3_ss3.models.responses.ApiResponse;
 import com.learn.project.md3_ss3.services.InstructorService;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -73,6 +74,16 @@ public class InstructorController {
         } catch (Exception e) {
             return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
                     .body(new ApiResponse<>(false, "Lỗi khi xóa: " + e.getMessage(), null));
+        }
+    }
+
+    @GetMapping("/active-with-enrollments")
+    public ResponseEntity<ApiResponse<List<InstructorDetail>>> getActiveInstructors() {
+        try {
+            return ResponseEntity.ok(instructorService.getAllInstructorByCourse());
+        } catch (Exception e) {
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
+                    .body(new ApiResponse<>(false, "Lỗi: " + e.getMessage(), null));
         }
     }
 }

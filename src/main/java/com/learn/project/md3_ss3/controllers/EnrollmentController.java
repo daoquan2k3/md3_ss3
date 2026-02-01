@@ -1,6 +1,8 @@
 package com.learn.project.md3_ss3.controllers;
 
 import com.learn.project.md3_ss3.models.Entities.Enrollments;
+import com.learn.project.md3_ss3.models.dto.EnrollCourseRequest;
+import com.learn.project.md3_ss3.models.dto.EnrollmentDetail;
 import com.learn.project.md3_ss3.models.responses.ApiResponse;
 import com.learn.project.md3_ss3.services.EnrollmentService;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -70,6 +72,20 @@ public class EnrollmentController {
         } catch (Exception e) {
             return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
                     .body(new ApiResponse<>(false, "Không thể xóa bản ghi", null));
+        }
+    }
+
+    @PostMapping("/enroll-course")
+    public ResponseEntity<ApiResponse<EnrollmentDetail>> enrollCourse(@RequestBody EnrollCourseRequest request) throws Exception {
+        try {
+            ApiResponse<EnrollmentDetail> response = enrollmentService.enrollCourse(request);
+            return ResponseEntity.status(HttpStatus.CREATED).body(response);
+        } catch (RuntimeException e) {
+            return ResponseEntity.status(HttpStatus.BAD_REQUEST)
+                    .body(new ApiResponse<>(false, e.getMessage(), null));
+        } catch (Exception e) {
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
+                    .body(new ApiResponse<>(false, "Lỗi hệ thống không xác định", null));
         }
     }
 }

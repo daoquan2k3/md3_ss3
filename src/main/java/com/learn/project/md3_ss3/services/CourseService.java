@@ -34,7 +34,7 @@ public class CourseService {
                 .orElseThrow(() -> new RuntimeException("Không tìm thấy khóa học để cập nhật"));
 
         existingCourse.setTitle(courseDetails.getTitle());
-        existingCourse.setStatus(courseDetails.isStatus());
+        existingCourse.setStatus(courseDetails.getStatus());
 
         return new ApiResponse<>(true, "Cập nhật thành công", courseRepository.save(existingCourse));
     }

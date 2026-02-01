@@ -19,7 +19,7 @@ public class Courses {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
     private String title;
-    private boolean status;
+    private String status;
 
     @ManyToOne
     @JoinColumn(name = "instructor_id")
